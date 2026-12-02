@@ -1,53 +1,49 @@
 # OneFlow: Plan to Bill in One Place 🚀
 
-## 💡 The Problem Statement
+**Built in 24 hours by a 3-member team at the Odoo × Amalthea Hackathon, IIT Gandhinagar.**
 
-**OneFlow** is a modular Project Management system designed to solve a critical real-world business challenge:  
-the **fragmentation between project execution and financial tracking**.
+Projects, timesheets, expenses, sales and purchase orders, vendor bills and invoices in one app, so every project shows its revenue, cost and profit as the work happens.
 
-Project managers and finance teams often rely on separate tools for:
-
-- **Planning:** Tasks, timelines, and resource allocation.  
-- **Execution:** Time logging, status updates, and blocker tracking.  
-- **Finance/Billing:** Creating Sales Orders (revenue), recording Purchase Orders (costs), generating Customer Invoices, and managing Expenses.
-
-This separation leads to **delayed billing**, **inaccurate profitability analysis**, and **wasted time reconciling data**.  
-Our goal is to **unify this entire workflow**.
+👉 **[Demo and presentation (Google Drive)](https://drive.google.com/drive/folders/1dICcfP7K6S-Mbacd8xOo3NqtaQ4Avpho)**
 
 ---
 
-## ⚙️ Core Solution
+## 💡 The problem
 
-**OneFlow** allows a Project Manager to take a project from **Planning → Execution → Billing** within a single interface,  
-providing **real-time visibility into Revenue, Cost, and Profit per project.**
+Project managers and finance teams usually work in separate tools:
 
----
+- **Planning:** tasks, timelines and who does what.
+- **Execution:** time logs, status updates and blockers.
+- **Finance:** sales orders (revenue), purchase orders (costs), customer invoices and expenses.
 
-## 🎯 Why We Chose This Challenge (Our Motivation)
+Keeping these apart leads to **late billing**, **wrong profit numbers** and **hours lost reconciling data**. OneFlow puts the whole flow in one place.
 
-We selected the **“Plan to Bill”** problem for this hackathon because it offers a unique blend of **technical** and **business logic** complexity.  
-It moves beyond standard applications to tackle a **core Enterprise Resource Planning (ERP)** workflow.
+## ⚙️ What we built
 
-- **Real-World Impact:**  
-  This project addresses a fundamental pain point for consulting firms and agencies.  
-  It required us to implement crucial real-world business logic, understanding how different organizational modules  
-  (**Projects ↔ Sales ↔ Purchases ↔ Accounting**) communicate seamlessly.
+- **4 role-based workspaces, 58 screens:** Admin (26), Project Manager (10), Finance (10) and Team (9).
+- **Plan → Execute → Bill:** projects, task lists, milestones and timesheets connect to sales orders, purchase orders, vendor bills, invoices and expenses.
+- **Profit you can see:** database views and functions for project financials, profitability, budget status, invoice aging, monthly revenue and team utilisation.
+- **Audit and automation in the database:** audit triggers on 9 core tables, automatic numbering for sales orders, purchase orders and invoices, and task hours rolled up from timesheets.
 
-- **Skill Development:**  
-  It provided an excellent opportunity to learn how to structure data and relationships —  
-  for example, linking a **Timesheet** or an **Expense** directly to cost and revenue calculations —  
-  to maintain financial accuracy in a live system.
+## 🎯 Why we chose this challenge
 
----
+"Plan to Bill" mixes technical work with real business logic. It is a core ERP workflow, and it made us work out how projects, sales, purchases and accounting have to talk to each other. For example, a timesheet or an expense has to land in the right cost and revenue numbers for the profit figure to be right.
 
-## 🚀 View the Demo
+## 🛠️ Tech stack
 
-Check out a live demonstration and overview of our web application's features and core financial flows below:
+Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Recharts · Zod · PostgreSQL (26 tables, 8 views, 7 functions, audit triggers)
 
-👉 **[Click Here to Access the Demo & Presentation (Google Drive)](https://drive.google.com/drive/folders/1dICcfP7K6S-Mbacd8xOo3NqtaQ4Avpho)**
+## ▶️ Run it locally
 
----
+1. **Database:** follow [setup-database.md](setup-database.md). The SQL scripts are in [`database/`](database/).
+2. **Web app:** set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD`, then:
 
-### 👥 Built By
-**Team [404 thugs]**  
-for **[odoo x Amalthea]**
+```bash
+cd webapp
+npm install
+npm run dev
+```
+
+## 👥 Team
+
+**Team 404 Thugs**, a 3-member team led by [Yugansh Thacker](https://github.com/YuganshThacker), for the **Odoo × Amalthea Hackathon, IIT Gandhinagar**.
